@@ -20,6 +20,7 @@ using FortnitePorting.Shared.Extensions;
 using FortnitePorting.Validators;
 using NAudio.Wave;
 using Newtonsoft.Json;
+using FortnitePorting.Helpers;
 
 namespace FortnitePorting.ViewModels.Settings;
 
@@ -56,6 +57,22 @@ public partial class ApplicationSettingsViewModel : SettingsViewModelBase
     [ObservableProperty] private EpicAuthResponse? _epicAuth;
     
     [ObservableProperty, NotifyPropertyChangedFor(nameof(TransparencyHints))] private EThemeType _theme = EThemeType.Dark;
+    
+    private string _progressBarColor = "Half";
+    public string ProgressBarColor
+    {
+        get => _progressBarColor;
+        set
+        {
+            if (_progressBarColor == value)
+                return;
+
+            _progressBarColor = value;
+            OnPropertyChanged();
+
+            ProgressBarColorManager.UpdateProgressBarBrush(value);
+        }
+    }
     
     public ObservableCollection<WindowTransparencyLevel> TransparencyHints => Theme is EThemeType.Mica ? [WindowTransparencyLevel.Mica, WindowTransparencyLevel.AcrylicBlur] : [WindowTransparencyLevel.AcrylicBlur];
     

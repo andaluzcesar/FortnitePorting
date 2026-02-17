@@ -19,6 +19,12 @@
                 <ResourceInclude Source="avares://Nodify/Themes/Dark.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
+            <ImageBrush x:Key="ProgressBarBrush"
+            Source="avares://FortnitePorting/Assets/PBFPHalf.png"
+            Stretch="Fill"/>
+            
+            <converters:ComboBoxItemToStringConverter x:Key="ComboBoxItemToStringConverter"/>
+            
             <converters:EnumToStringConverter x:Key="EnumToString" />
             <converters:EnumToRecordConverter x:Key="EnumToRecord" />
             <converters:EnumHasFlagConverter x:Key="EnumHasFlag" />
@@ -31,6 +37,7 @@
             <converters:StringToUppercaseConverter x:Key="StringToUppercase" />
             <converters:BoolToOpacityConverter x:Key="BoolToOpacity" />
             <converters:ScaleConverter x:Key="Scale" />
+            <converters:ProgressBarColorToPreviewConverter x:Key="ProgressBarColorToPreviewConverter"/>
 
             <Brush x:Key="ToggleSwitchKnobFillOn">#FFFFFFFF</Brush>
             <Brush x:Key="ToggleSwitchKnobFillOnPointerOver">#FFFFFFFF</Brush>
@@ -812,35 +819,26 @@
             </Style>
         </Style>
 
-        <Style Selector="ProgressBar[IsVisible=true]">
-            <Setter Property="Height" Value="16" />
-            <Setter Property="ClipToBounds" Value="False" />
+        <Style Selector="ProgressBar">
+            <Setter Property="Height" Value="12" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid ClipToBounds="True">
 
-            <Style Selector="^ Border#PART_Indicator">
-                <Setter Property="Background" Value="{DynamicResource FPAccentBrush}" />
-                <Setter Property="Height" Value="NaN" />
-                <Setter Property="CornerRadius" Value="16" />
+                        <!-- TRACK oscuro -->
+                        <Border x:Name="PART_Track"
+                                Background="#0F000000"
+                                CornerRadius="6" />
 
-                <Setter Property="BoxShadow">
-                    inset 0 1 2 -1 #50ffffff,
-                    inset 0 -1 2 -2 #50ffffff,
-                    0 4 8 #20000000,
-                    0 8 12 #10000000
-                </Setter>
-            </Style>
+                        <!-- INDICADOR usando SIEMPRE el recurso global -->
+                        <Border x:Name="PART_Indicator"
+                                HorizontalAlignment="Left"
+                                CornerRadius="6"
+                                Background="{DynamicResource ProgressBarBrush}" />
 
-            <Style Selector="^ Border#ProgressBarTrack">
-                <Setter Property="Background" Value="{DynamicResource FPButtonBackgroundBright}" />
-                <Setter Property="Height" Value="NaN" />
-                <Setter Property="CornerRadius" Value="16" />
-
-                <Setter Property="BoxShadow">
-                    inset 0 1 2 -1 #50ffffff,
-                    inset 0 -1 2 -2 #50ffffff,
-                    0 4 8 #20000000,
-                    0 8 12 #10000000
-                </Setter>
-            </Style>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
         </Style>
 
         <Style Selector="ui|TabViewItem[IsVisible=true]">

@@ -8,6 +8,7 @@
              xmlns:responses="clr-namespace:FortnitePorting.Models.API.Responses"
              xmlns:material="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:views="clr-namespace:FortnitePorting.Views"
+             xmlns:anim="clr-namespace:Avalonia.Animation;assembly=Avalonia.Animation"
              d:DesignHeight="865" d:DesignWidth="1371"
              x:Class="FortnitePorting.Views.HomeView"
              x:DataType="viewModels:HomeViewModel">
@@ -28,38 +29,69 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="0"
-                       FontFamily="{StaticResource SFDisplaySemibold}" FontSize="40"
-                       HorizontalAlignment="Center">
-                <Run Text="Fortnite" Foreground="{DynamicResource FPTitleTextBrush}"/>
-                <Run Text="Porting" Foreground="{DynamicResource FPAccentBrush}" />
-            </TextBlock>
-            
-            <TextBlock Grid.Row="1" Text="{Binding UEParse.Status}" 
-                       VerticalAlignment="Center" HorizontalAlignment="Center" Margin="{ext:Space 0, 1}"
-                       FontSize="14" FontFamily="{StaticResource SFTextMedium}" Classes="TextFillColorSecondaryBrush"
-                       IsVisible="{Binding !UEParse.FinishedLoading}"/>
+    <!-- TÍTULO -->
+    <TextBlock Grid.Row="0"
+               FontFamily="{StaticResource SFDisplaySemibold}" FontSize="40"
+               HorizontalAlignment="Center">
+        <Run Text="Fortnite" Foreground="{DynamicResource FPTitleTextBrush}"/>
+        <Run Text="Porting" Foreground="{DynamicResource FPAccentBrush}" />
+    </TextBlock>
 
-            <StackPanel Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
-                <StackPanel.Styles>
-                    <Style Selector="Button">
-                        <Setter Property="HorizontalAlignment" Value="Stretch" />
-                        <Setter Property="Margin" Value="{ext:Space 0.5}" />
-                    </Style>
-                </StackPanel.Styles>
-                <Button Content="{controls:ImageText 'Discord', /Assets/Icons/Discord.png}" Width="125"
-                        FontFamily="{StaticResource SFTextRegular}" Command="{Binding LaunchDiscord}"/>
-                <Button Content="{controls:IconText 'Twitter', Twitter}" Width="125"
-                        FontFamily="{StaticResource SFTextRegular}" Command="{Binding LaunchTwitter}"/>
-                <Button Content="{controls:IconText 'GitHub', Github}" Width="125"
-                        FontFamily="{StaticResource SFTextRegular}" Command="{Binding LaunchGitHub}"/>
-                <Button Content="{controls:ImageText 'KoFi', /Assets/Icons/KoFi.png}" Width="125"
-                        FontFamily="{StaticResource SFTextRegular}" Command="{Binding LaunchKoFi}"/>
-                <Button Content="{controls:ImageText 'Website', /Assets/LogoRebrand.png}" Width="125"
-                        FontFamily="{StaticResource SFTextRegular}" Command="{Binding LaunchWebsite}"/>
-            </StackPanel>
+    <!-- TEXTO DE ARCHIVOS CARGANDO -->
+    
+    <TextBlock Grid.Row="1"  Text="{Binding UEParse.Status}" 
+               VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,4,0,0"
+               FontSize="14" FontFamily="{StaticResource SFTextMedium}" Classes="TextFillColorSecondaryBrush"
+               IsVisible="{Binding !UEParse.FinishedLoading}"/>
 
-        </Grid>
+    <!-- PROGRESS BAR -->
+    <ProgressBar Grid.Row="2"
+                 Width="400"
+                 Height="12"
+                 Minimum="0"
+                 Maximum="1"
+                 Value="{Binding UEParse.Progress}"
+                 Margin="0,8,0,0"
+                 HorizontalAlignment="Center"
+                 IsVisible="{Binding !UEParse.FinishedLoading}">
+    
+        <ProgressBar.Transitions>
+            <Transitions>
+                <DoubleTransition Property="Value"
+                                  Duration="0:0:0.25"/>
+            </Transitions>
+        </ProgressBar.Transitions>
+
+    </ProgressBar>
+
+
+
+
+
+    <!-- BOTONES -->
+    <StackPanel Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal" Margin="0,12,0,0">
+        <StackPanel.Styles>
+            <Style Selector="Button">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="Margin" Value="{ext:Space 0.5}" />
+            </Style>
+        </StackPanel.Styles>
+
+        <Button Content="{controls:ImageText 'Discord', /Assets/Icons/Discord.png}" Width="125"
+                FontFamily="{StaticResource SFTextRegular}" Command="{Binding LaunchDiscord}"/>
+        <Button Content="{controls:IconText 'Twitter', Twitter}" Width="125"
+                FontFamily="{StaticResource SFTextRegular}" Command="{Binding LaunchTwitter}"/>
+        <Button Content="{controls:IconText 'GitHub', Github}" Width="125"
+                FontFamily="{StaticResource SFTextRegular}" Command="{Binding LaunchGitHub}"/>
+        <Button Content="{controls:ImageText 'KoFi', /Assets/Icons/KoFi.png}" Width="125"
+                FontFamily="{StaticResource SFTextRegular}" Command="{Binding LaunchKoFi}"/>
+        <Button Content="{controls:ImageText 'Website', /Assets/LogoRebrand.png}" Width="125"
+                FontFamily="{StaticResource SFTextRegular}" Command="{Binding LaunchWebsite}"/>
+    </StackPanel>
+
+</Grid>
+
+
 
         <Grid Grid.Row="2" VerticalAlignment="Center">
             <Grid.RowDefinitions>
@@ -88,7 +120,7 @@
                                 </Grid.RowDefinitions>
                                 
                                 <Border Grid.Row="0" 
-                                        CornerRadius="16 16 0 0"
+                                        CornerRadius="8 8 0 0"
                                         ClipToBounds="True"
                                         Height="150">
                                     <Image asyncImageLoader:ImageLoader.Source="{Binding Image}"
@@ -98,7 +130,7 @@
                                 <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="{ext:Space 2, 0}">
                                     
                                     <Border Grid.Column="0"
-                                            CornerRadius="12" 
+                                            CornerRadius="8" 
                                             Padding="{ext:Space 1, 0.5}"
                                             HorizontalAlignment="Left" ClipToBounds="False"
                                             Background="{DynamicResource FPAccentBrush}">
@@ -183,7 +215,7 @@
                                 </Grid.RowDefinitions>
                                 
                                 <Border Grid.Row="0" 
-                                        CornerRadius="16 16 0 0"
+                                        CornerRadius="8 8 0 0"
                                         ClipToBounds="True"
                                         Height="175">
                                     <Image asyncImageLoader:ImageLoader.Source="{Binding Image}"
