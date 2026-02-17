@@ -20,4 +20,4 @@ public class ComboBoxItemToStringConverter : IValueConverter
         return new ComboBoxItem { Content = value?.ToString() ?? "" };
     }
 }
-//barra
+//fix identity

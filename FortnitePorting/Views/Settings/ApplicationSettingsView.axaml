@@ -29,7 +29,7 @@
                     </ComboBox>
                 </controls:SettingsItem.Footer>
             </controls:SettingsItem>
-           //barra 
+            <!-- Fix Identity -->
             <controls:SettingsItem Title="Progress Bar Color"
                                    Description="Select the color variant for the loading bar.">
                 <controls:SettingsItem.Footer>

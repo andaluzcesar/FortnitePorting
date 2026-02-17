@@ -28,7 +28,7 @@
                 <RowDefinition Height="{ext:Space 1}" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-//barra
+            <!-- Fix Identity -->
     <!-- TÍTULO -->
     <TextBlock Grid.Row="0"
                FontFamily="{StaticResource SFDisplaySemibold}" FontSize="40"

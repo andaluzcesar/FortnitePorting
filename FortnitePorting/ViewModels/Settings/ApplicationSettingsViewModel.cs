@@ -73,7 +73,7 @@ public partial class ApplicationSettingsViewModel : SettingsViewModelBase
             ProgressBarColorManager.UpdateProgressBarBrush(value);
         }
     }
-    //barra
+    //fix identity
     
     public ObservableCollection<WindowTransparencyLevel> TransparencyHints => Theme is EThemeType.Mica ? [WindowTransparencyLevel.Mica, WindowTransparencyLevel.AcrylicBlur] : [WindowTransparencyLevel.AcrylicBlur];
     
