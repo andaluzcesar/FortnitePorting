@@ -11,7 +11,7 @@
              xmlns:converters="clr-namespace:FortnitePorting.Converters"
              x:Class="FortnitePorting.Application.FortnitePortingApp"
              RequestedThemeVariant="Dark">
-
+//barra
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

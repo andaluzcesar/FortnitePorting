@@ -29,6 +29,38 @@
                     </ComboBox>
                 </controls:SettingsItem.Footer>
             </controls:SettingsItem>
+           //barra 
+            <controls:SettingsItem Title="Progress Bar Color"
+                                   Description="Select the color variant for the loading bar.">
+                <controls:SettingsItem.Footer>
+                    <ComboBox SelectedItem="{Binding ProgressBarColor, Mode=TwoWay}">
+            
+                        <!-- Vista cuando el ComboBox está cerrado -->
+                        <ComboBox.SelectionBoxItemTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding ., Converter={StaticResource ProgressBarColorToPreviewConverter}}"
+                                       Width="120" Height="12"/>
+                            </DataTemplate>
+                        </ComboBox.SelectionBoxItemTemplate>
+
+                        <!-- Vista del menú desplegable -->
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding ., Converter={StaticResource ProgressBarColorToPreviewConverter}}"
+                                       Width="120" Height="12"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+
+                        <!-- Items como strings puros -->
+                        <x:String>Half</x:String>
+                        <x:String>Fire</x:String>
+                        <x:String>Ice</x:String>
+                        <x:String>Plasma</x:String>
+                        <x:String>Stelar</x:String>
+
+                    </ComboBox>
+                </controls:SettingsItem.Footer>
+            </controls:SettingsItem>
             
             <controls:SettingsItem Title="Application Data Folder (Optional)" Description="The folder in which all saved application data will save to. Defaults to %localappdata%/FortnitePorting.">
                 <controls:SettingsItem.Footer>

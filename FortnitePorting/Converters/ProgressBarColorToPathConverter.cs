@@ -31,3 +31,4 @@ public static class ProgressBarColorManager
         Avalonia.Application.Current!.Resources["ProgressBarBrush"] = brush;
     }
 }
+//barra
